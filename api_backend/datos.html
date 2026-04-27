@@ -1,0 +1,715 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endpoints de datos &mdash; documentación de NeuroCampus - 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=ba61de6b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=f85f4cfb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" />
+    <link rel="next" title="Endpoints de jobs" href="jobs.html" />
+    <link rel="prev" title="API del backend" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            NeuroCampus
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../manual/index.html">Manual de usuario</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../arquitectura/index.html">Arquitectura de NeuroCampus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../teoria/index.html">Teoría de modelos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API del backend</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#cobertura-documental-actual">Cobertura documental actual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#resumen-de-dominios-expuestos">Resumen de dominios expuestos</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#navegacion-de-esta-seccion">Navegación de esta sección</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Endpoints de datos</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#resumen-de-endpoints-vigentes">Resumen de endpoints vigentes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get-datos-ping"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/datos/ping</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get-datos-esquema"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/datos/esquema</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#post-datos-validar"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/datos/validar</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#post-datos-upload"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/datos/upload</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get-datos-preview"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/datos/preview</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get-datos-resumen"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/datos/resumen</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get-datos-sentimientos"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/datos/sentimientos</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#observaciones-de-diseno-de-la-api-de-datos">Observaciones de diseño de la API de datos</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jobs.html">Endpoints de jobs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jobs.html#jobs-de-preprocesamiento-beto">Jobs de preprocesamiento BETO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jobs.html#jobs-de-unificacion-historica">Jobs de unificación histórica</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jobs.html#jobs-de-preparacion-de-feature-pack">Jobs de preparación de feature-pack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jobs.html#jobs-de-busqueda-de-hiperparametros-rbm">Jobs de búsqueda de hiperparámetros RBM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="modelos.html">Endpoints de modelos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dashboard.html">Endpoints del Dashboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prediccion.html">Endpoints de predicción directa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predicciones.html">Endpoints de predicciones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="admin.html">Endpoints de administración</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api_python/index.html">API Python (backend)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devops/index.html">Guía de desarrollo y operación</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">NeuroCampus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API del backend</a></li>
+      <li class="breadcrumb-item active">Endpoints de datos</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api_backend/datos.md.txt" rel="nofollow"> Ver código fuente de la página</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="endpoints-de-datos">
+<h1>Endpoints de datos<a class="headerlink" href="#endpoints-de-datos" title="Link to this heading"></a></h1>
+<p>La API de datos agrupa los endpoints relacionados con la <strong>validación</strong>,
+<strong>ingesta</strong>, <strong>consulta</strong> y <strong>visualización preliminar</strong> de datasets usados por
+NeuroCampus.</p>
+<p>Todos los endpoints documentados en esta página cuelgan del prefijo base:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/datos</span></code></p></li>
+</ul>
+<hr class="docutils" />
+<section id="resumen-de-endpoints-vigentes">
+<h2>Resumen de endpoints vigentes<a class="headerlink" href="#resumen-de-endpoints-vigentes" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Método</p></th>
+<th class="head"><p>Ruta</p></th>
+<th class="head"><p>Descripción</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GET</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/datos/ping</span></code></p></td>
+<td><p>Verificación rápida del router de datos</p></td>
+</tr>
+<tr class="row-odd"><td><p>GET</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/datos/esquema</span></code></p></td>
+<td><p>Devuelve el esquema esperado de la plantilla</p></td>
+</tr>
+<tr class="row-even"><td><p>POST</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/datos/validar</span></code></p></td>
+<td><p>Valida un archivo sin persistirlo</p></td>
+</tr>
+<tr class="row-odd"><td><p>POST</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/datos/upload</span></code></p></td>
+<td><p>Sube y registra el dataset del periodo indicado</p></td>
+</tr>
+<tr class="row-even"><td><p>GET</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/datos/preview</span></code></p></td>
+<td><p>Devuelve una vista tabular del dataset</p></td>
+</tr>
+<tr class="row-odd"><td><p>GET</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/datos/resumen</span></code></p></td>
+<td><p>Devuelve KPIs y resumen estructural del dataset</p></td>
+</tr>
+<tr class="row-even"><td><p>GET</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/datos/sentimientos</span></code></p></td>
+<td><p>Devuelve agregados de sentimientos del dataset etiquetado</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="get-datos-ping">
+<h2><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/datos/ping</span></code><a class="headerlink" href="#get-datos-ping" title="Link to this heading"></a></h2>
+<section id="descripcion">
+<h3>Descripción<a class="headerlink" href="#descripcion" title="Link to this heading"></a></h3>
+<p>Endpoint de salud mínimo del contexto <strong>datos</strong>.</p>
+<p>Permite verificar rápidamente que:</p>
+<ul class="simple">
+<li><p>el router está registrado correctamente en la API;</p></li>
+<li><p>el prefijo <code class="docutils literal notranslate"><span class="pre">/datos</span></code> responde;</p></li>
+<li><p>la comunicación frontend-backend está disponible para este dominio.</p></li>
+</ul>
+</section>
+<section id="respuesta">
+<h3>Respuesta<a class="headerlink" href="#respuesta" title="Link to this heading"></a></h3>
+<p>Código <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">OK</span></code> con una estructura simple como:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;datos&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pong&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="get-datos-esquema">
+<h2><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/datos/esquema</span></code><a class="headerlink" href="#get-datos-esquema" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3>Descripción<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Devuelve el esquema esperado para la plantilla de evaluaciones docentes.</p>
+<p>Este endpoint intenta primero leer el archivo:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>schemas/plantilla_dataset.schema.json
+</pre></div>
+</div>
+<p>Si ese archivo no existe o no puede parsearse, el backend utiliza un
+<strong>esquema de respaldo</strong> incorporado en el router.</p>
+</section>
+<section id="parametros">
+<h3>Parámetros<a class="headerlink" href="#parametros" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">version</span></code> (opcional)</p>
+<ul>
+<li><p>reservado para futuras extensiones;</p></li>
+<li><p>en la implementación actual no cambia el resultado efectivo.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id2">
+<h3>Respuesta<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>Código <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">OK</span></code> con un objeto tipado (<code class="docutils literal notranslate"><span class="pre">EsquemaResponse</span></code>) que contiene, al menos:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">columns</span></code></p></li>
+</ul>
+<p>Cada columna puede incluir información como:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dtype</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_len</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">domain</span></code></p></li>
+</ul>
+</section>
+<section id="observaciones-de-implementacion">
+<h3>Observaciones de implementación<a class="headerlink" href="#observaciones-de-implementacion" title="Link to this heading"></a></h3>
+<p>El esquema fallback actual incluye campos como:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">periodo</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">codigo_materia</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">grupo</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pregunta_1</span></code> a <code class="docutils literal notranslate"><span class="pre">pregunta_10</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Sugerencias:</span></code></p></li>
+</ul>
+<p>Esto permite que la UI siga funcionando incluso si no está disponible el JSON
+formal del esquema.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="post-datos-validar">
+<h2><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/datos/validar</span></code><a class="headerlink" href="#post-datos-validar" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3>Descripción<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>Valida un archivo de datos <strong>sin persistirlo en disco</strong>.</p>
+<p>Este endpoint está diseñado para el flujo previo a la carga definitiva desde la
+pestaña <strong>Datos</strong>.</p>
+</section>
+<section id="entrada">
+<h3>Entrada<a class="headerlink" href="#entrada" title="Link to this heading"></a></h3>
+<p>Se espera <code class="docutils literal notranslate"><span class="pre">multipart/form-data</span></code> con estos campos:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code></p>
+<ul>
+<li><p>archivo de entrada;</p></li>
+<li><p>formatos soportados: <code class="docutils literal notranslate"><span class="pre">csv</span></code>, <code class="docutils literal notranslate"><span class="pre">xlsx</span></code>, <code class="docutils literal notranslate"><span class="pre">parquet</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dataset_id</span></code></p>
+<ul>
+<li><p>identificador lógico del dataset.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fmt</span></code> (opcional)</p>
+<ul>
+<li><p>fuerza el lector a uno de estos valores:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">csv</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xlsx</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parquet</span></code></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="comportamiento-real">
+<h3>Comportamiento real<a class="headerlink" href="#comportamiento-real" title="Link to this heading"></a></h3>
+<p>La implementación actual realiza este flujo:</p>
+<ol class="arabic simple">
+<li><p>lee el archivo en memoria;</p></li>
+<li><p>rechaza archivos vacíos;</p></li>
+<li><p>valida que el formato sea soportado;</p></li>
+<li><p>construye un <code class="docutils literal notranslate"><span class="pre">sample</span></code> auxiliar con las primeras filas;</p></li>
+<li><p>delega la validación al wrapper unificado <code class="docutils literal notranslate"><span class="pre">validar_archivo(...)</span></code>;</p></li>
+<li><p>enriquece la respuesta con <code class="docutils literal notranslate"><span class="pre">dataset_id</span></code> y <code class="docutils literal notranslate"><span class="pre">sample</span></code>.</p></li>
+</ol>
+</section>
+<section id="respuestas-posibles">
+<h3>Respuestas posibles<a class="headerlink" href="#respuestas-posibles" title="Link to this heading"></a></h3>
+<section id="ok">
+<h4><code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">OK</span></code><a class="headerlink" href="#ok" title="Link to this heading"></a></h4>
+<p>Cuando el archivo es legible y la validación se ejecuta correctamente.</p>
+<p>La respuesta puede incluir campos como:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ok</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">errors</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warnings</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dataset_id</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sample</span></code></p></li>
+</ul>
+</section>
+<section id="bad-request">
+<h4><code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code><a class="headerlink" href="#bad-request" title="Link to this heading"></a></h4>
+<p>Casos típicos:</p>
+<ul class="simple">
+<li><p>archivo vacío;</p></li>
+<li><p>formato no soportado;</p></li>
+<li><p>error de decodificación del CSV.</p></li>
+</ul>
+<p>Ejemplo de detalle posible:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Formato no soportado. Use csv/xlsx/parquet o especifique &#39;fmt&#39;.
+</pre></div>
+</div>
+</section>
+<section id="internal-server-error">
+<h4><code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">Internal</span> <span class="pre">Server</span> <span class="pre">Error</span></code><a class="headerlink" href="#internal-server-error" title="Link to this heading"></a></h4>
+<p>Si ocurre un error inesperado durante la validación.</p>
+</section>
+</section>
+<section id="notas-importantes">
+<h3>Notas importantes<a class="headerlink" href="#notas-importantes" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Este endpoint <strong>no persiste</strong> el archivo.</p></li>
+<li><p>El <code class="docutils literal notranslate"><span class="pre">sample</span></code> es una vista previa auxiliar para frontend y compatibilidad con
+tests.</p></li>
+<li><p>El nombre del parámetro es <code class="docutils literal notranslate"><span class="pre">dataset_id</span></code>, aunque en el flujo funcional del
+sistema el identificador operativo final suele alinearse con el periodo.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="post-datos-upload">
+<h2><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/datos/upload</span></code><a class="headerlink" href="#post-datos-upload" title="Link to this heading"></a></h2>
+<section id="id4">
+<h3>Descripción<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>Realiza la ingesta real del dataset en el sistema.</p>
+<p>En la implementación actual, este endpoint escribe el dataset en:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;repo_root&gt;/datasets/{periodo}.parquet
+</pre></div>
+</div>
+<p>Si no hay soporte disponible para parquet, el backend hace fallback a:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;repo_root&gt;/datasets/{periodo}.csv
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>Entrada<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>Se espera <code class="docutils literal notranslate"><span class="pre">multipart/form-data</span></code> con estos campos:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code></p>
+<ul>
+<li><p>archivo <code class="docutils literal notranslate"><span class="pre">csv</span></code>, <code class="docutils literal notranslate"><span class="pre">xlsx</span></code> o <code class="docutils literal notranslate"><span class="pre">parquet</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">periodo</span></code></p>
+<ul>
+<li><p>identificador del periodo, por ejemplo <code class="docutils literal notranslate"><span class="pre">2024-2</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dataset_id</span></code></p>
+<ul>
+<li><p>alias mantenido por compatibilidad;</p></li>
+<li><p>actualmente <strong>se ignora</strong> y se usa <code class="docutils literal notranslate"><span class="pre">periodo</span></code> como identificador efectivo.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">overwrite</span></code></p>
+<ul>
+<li><p>booleano opcional;</p></li>
+<li><p>controla si puede reemplazarse un dataset ya existente.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id6">
+<h3>Comportamiento real<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>valida que <code class="docutils literal notranslate"><span class="pre">periodo</span></code> exista;</p></li>
+<li><p>valida el formato por extensión;</p></li>
+<li><p>resuelve el directorio de salida <code class="docutils literal notranslate"><span class="pre">datasets/</span></code>;</p></li>
+<li><p>verifica si ya existe <code class="docutils literal notranslate"><span class="pre">{periodo}.parquet</span></code> o <code class="docutils literal notranslate"><span class="pre">{periodo}.csv</span></code>;</p></li>
+<li><p>si existe y <code class="docutils literal notranslate"><span class="pre">overwrite=false</span></code>, responde <code class="docutils literal notranslate"><span class="pre">409</span> <span class="pre">Conflict</span></code>;</p></li>
+<li><p>lee el archivo con <code class="docutils literal notranslate"><span class="pre">read_file(...)</span></code>;</p></li>
+<li><p>intenta persistirlo como parquet;</p></li>
+<li><p>si falla el motor parquet, persiste como CSV;</p></li>
+<li><p>devuelve un <code class="docutils literal notranslate"><span class="pre">DatosUploadResponse</span></code>.</p></li>
+</ol>
+</section>
+<section id="respuesta-exitosa">
+<h3>Respuesta exitosa<a class="headerlink" href="#respuesta-exitosa" title="Link to this heading"></a></h3>
+<p>Código <code class="docutils literal notranslate"><span class="pre">201</span> <span class="pre">Created</span></code>.</p>
+<p>Campos relevantes de salida:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dataset_id</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rows_ingested</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stored_as</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warnings</span></code></p></li>
+</ul>
+<p>Ejemplo conceptual:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;dataset_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2024-2&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;rows_ingested&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">530</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;stored_as&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;localfs://neurocampus/datasets/2024-2.parquet&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;warnings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="respuestas-de-error">
+<h3>Respuestas de error<a class="headerlink" href="#respuestas-de-error" title="Link to this heading"></a></h3>
+<section id="id7">
+<h4><code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code><a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>falta <code class="docutils literal notranslate"><span class="pre">periodo</span></code>;</p></li>
+<li><p>archivo vacío;</p></li>
+<li><p>formato no soportado.</p></li>
+</ul>
+</section>
+<section id="conflict">
+<h4><code class="docutils literal notranslate"><span class="pre">409</span> <span class="pre">Conflict</span></code><a class="headerlink" href="#conflict" title="Link to this heading"></a></h4>
+<p>Se devuelve si el dataset ya existe y no se activó <code class="docutils literal notranslate"><span class="pre">overwrite</span></code>.</p>
+<p>Detalle típico:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>El dataset &#39;2024-2&#39; ya existe. Activa &#39;overwrite&#39; para reemplazarlo.
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h4><code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">Internal</span> <span class="pre">Server</span> <span class="pre">Error</span></code><a class="headerlink" href="#id8" title="Link to this heading"></a></h4>
+<p>Error inesperado durante lectura o escritura.</p>
+</section>
+</section>
+<section id="observacion-funcional-importante">
+<h3>Observación funcional importante<a class="headerlink" href="#observacion-funcional-importante" title="Link to this heading"></a></h3>
+<p>Este endpoint confirma lo que ya se observa en la UI actual: el identificador
+real de persistencia está gobernado por <strong><code class="docutils literal notranslate"><span class="pre">periodo</span></code></strong>, no por el texto libre de
+<code class="docutils literal notranslate"><span class="pre">dataset_id</span></code>.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="get-datos-preview">
+<h2><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/datos/preview</span></code><a class="headerlink" href="#get-datos-preview" title="Link to this heading"></a></h2>
+<section id="id9">
+<h3>Descripción<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>Devuelve una vista tabular del dataset para poblar la tabla de la pestaña
+<strong>Datos</strong>.</p>
+</section>
+<section id="parametros-de-query">
+<h3>Parámetros de query<a class="headerlink" href="#parametros-de-query" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dataset</span></code> (requerido)</p>
+<ul>
+<li><p>alias del parámetro <code class="docutils literal notranslate"><span class="pre">dataset_id</span></code> en el backend.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">variant</span></code></p>
+<ul>
+<li><p>valores admitidos:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">processed</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">labeled</span></code></p></li>
+</ul>
+</li>
+<li><p>por defecto: <code class="docutils literal notranslate"><span class="pre">processed</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p>
+<ul>
+<li><p>valores admitidos:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">ui</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">raw</span></code></p></li>
+</ul>
+</li>
+<li><p>por defecto: <code class="docutils literal notranslate"><span class="pre">ui</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">limit</span></code></p>
+<ul>
+<li><p>mínimo <code class="docutils literal notranslate"><span class="pre">1</span></code>, máximo <code class="docutils literal notranslate"><span class="pre">200</span></code>;</p></li>
+<li><p>por defecto <code class="docutils literal notranslate"><span class="pre">25</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">offset</span></code></p>
+<ul>
+<li><p>mínimo <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id10">
+<h3>Comportamiento real<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Si <code class="docutils literal notranslate"><span class="pre">variant=labeled</span></code>, el endpoint intenta cargar el dataset etiquetado.</p></li>
+<li><p>Si <code class="docutils literal notranslate"><span class="pre">variant=processed</span></code>, intenta cargar el dataset procesado.</p></li>
+<li><p>Luego construye una respuesta tipada mediante <code class="docutils literal notranslate"><span class="pre">build_dataset_preview(...)</span></code>.</p></li>
+</ul>
+</section>
+<section id="id11">
+<h3>Respuesta<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>Código <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">OK</span></code> con un objeto <code class="docutils literal notranslate"><span class="pre">DatasetPreviewResponse</span></code>.</p>
+<p>Su contenido está pensado para renderizar:</p>
+<ul class="simple">
+<li><p>columnas de la tabla;</p></li>
+<li><p>filas paginadas;</p></li>
+<li><p>metadatos de fuente;</p></li>
+<li><p>modo y variante seleccionados.</p></li>
+</ul>
+</section>
+<section id="errores">
+<h3>Errores<a class="headerlink" href="#errores" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code></p>
+<ul>
+<li><p>si el archivo fuente no existe.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">Internal</span> <span class="pre">Server</span> <span class="pre">Error</span></code></p>
+<ul>
+<li><p>si falla la construcción del preview.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="observacion-importante">
+<h3>Observación importante<a class="headerlink" href="#observacion-importante" title="Link to this heading"></a></h3>
+<p>Este endpoint no estaba reflejado en la documentación anterior y hoy es parte
+real del soporte a la tabla de vista previa del frontend.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="get-datos-resumen">
+<h2><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/datos/resumen</span></code><a class="headerlink" href="#get-datos-resumen" title="Link to this heading"></a></h2>
+<section id="id12">
+<h3>Descripción<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>Devuelve KPIs generales y un resumen estructural del dataset para la pestaña
+<strong>Datos</strong>.</p>
+</section>
+<section id="id13">
+<h3>Parámetros de query<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dataset</span></code> (requerido)</p>
+<ul>
+<li><p>alias del parámetro lógico <code class="docutils literal notranslate"><span class="pre">dataset_id</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="fuente-de-datos">
+<h3>Fuente de datos<a class="headerlink" href="#fuente-de-datos" title="Link to this heading"></a></h3>
+<p>El backend intenta leer el dataset procesado asociado al identificador indicado.</p>
+<p>Según la configuración y helpers de dominio, la fuente puede resolverse desde
+rutas equivalentes a:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data/processed/{dataset_id}.parquet</span></code></p></li>
+<li><p>o variantes de resolución equivalentes definidas por helpers internos.</p></li>
+</ul>
+</section>
+<section id="id14">
+<h3>Respuesta<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>Código <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">OK</span></code> con un <code class="docutils literal notranslate"><span class="pre">DatasetResumenResponse</span></code>.</p>
+<p>Incluye información como:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n_rows</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_cols</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">periodos</span></code></p></li>
+<li><p>número de docentes</p></li>
+<li><p>número de asignaturas</p></li>
+<li><p>resumen de columnas</p></li>
+</ul>
+</section>
+<section id="id15">
+<h3>Errores<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code></p>
+<ul>
+<li><p>si no existe dataset procesado para el identificador dado.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">Internal</span> <span class="pre">Server</span> <span class="pre">Error</span></code></p>
+<ul>
+<li><p>si ocurre un error al leer el dataset.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="uso-en-la-ui">
+<h3>Uso en la UI<a class="headerlink" href="#uso-en-la-ui" title="Link to this heading"></a></h3>
+<p>Este endpoint soporta los KPIs visibles del resumen del dataset y parte de la
+información que se presenta en la tabla y tarjetas de la pestaña <strong>Datos</strong>.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="get-datos-sentimientos">
+<h2><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/datos/sentimientos</span></code><a class="headerlink" href="#get-datos-sentimientos" title="Link to this heading"></a></h2>
+<section id="id16">
+<h3>Descripción<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>Devuelve la distribución de sentimientos del dataset etiquetado con BETO.</p>
+</section>
+<section id="id17">
+<h3>Parámetros de query<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dataset</span></code> (requerido)</p>
+<ul>
+<li><p>alias del identificador lógico del dataset.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id18">
+<h3>Fuente de datos<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>El endpoint intenta leer el dataset etiquetado desde helpers de dominio,
+normalmente asociado a salidas como:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data/labeled/{dataset_id}_beto.parquet</span></code></p></li>
+<li><p>o variantes compatibles como datasets <code class="docutils literal notranslate"><span class="pre">teacher</span></code>.</p></li>
+</ul>
+</section>
+<section id="id19">
+<h3>Respuesta<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>Código <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">OK</span></code> con un <code class="docutils literal notranslate"><span class="pre">DatasetSentimientosResponse</span></code>.</p>
+<p>La respuesta está pensada para alimentar visualizaciones como:</p>
+<ul class="simple">
+<li><p>distribución global de polaridad;</p></li>
+<li><p>agregados por docente;</p></li>
+<li><p>agregados por asignatura.</p></li>
+</ul>
+<p>Campos conceptualmente esperados:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">total_comentarios</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">global_counts</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">por_docente</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">por_asignatura</span></code></p></li>
+</ul>
+</section>
+<section id="id20">
+<h3>Errores<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code></p>
+<ul>
+<li><p>si no existe dataset etiquetado para ese identificador.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">422</span> <span class="pre">Unprocessable</span> <span class="pre">Entity</span></code></p>
+<ul>
+<li><p>si falta una columna esperada en el dataset etiquetado.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">Internal</span> <span class="pre">Server</span> <span class="pre">Error</span></code></p>
+<ul>
+<li><p>si ocurre un error no controlado en la construcción del resumen.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="uso-funcional">
+<h3>Uso funcional<a class="headerlink" href="#uso-funcional" title="Link to this heading"></a></h3>
+<p>Este endpoint soporta directamente las visualizaciones de sentimiento de la
+pestaña <strong>Datos</strong> y también puede servir de insumo a otras vistas analíticas.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="observaciones-de-diseno-de-la-api-de-datos">
+<h2>Observaciones de diseño de la API de datos<a class="headerlink" href="#observaciones-de-diseno-de-la-api-de-datos" title="Link to this heading"></a></h2>
+<p>La implementación actual revela dos convenciones importantes:</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">periodo</span></code> gobierna la persistencia real en upload</strong></p>
+<ul class="simple">
+<li><p>aunque <code class="docutils literal notranslate"><span class="pre">dataset_id</span></code> siga existiendo por compatibilidad.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">dataset</span></code> se usa como alias en varios <code class="docutils literal notranslate"><span class="pre">GET</span></code></strong></p>
+<ul class="simple">
+<li><p>para <code class="docutils literal notranslate"><span class="pre">preview</span></code>, <code class="docutils literal notranslate"><span class="pre">resumen</span></code> y <code class="docutils literal notranslate"><span class="pre">sentimientos</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+<p>Esto significa que, al documentar o consumir esta API, conviene distinguir entre:</p>
+<ul class="simple">
+<li><p>el nombre formal del parámetro en cada endpoint,</p></li>
+<li><p>y el identificador lógico efectivo que usa el pipeline.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pie de página">
+        <a href="index.html" class="btn btn-neutral float-left" title="API del backend" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Anterior</a>
+        <a href="jobs.html" class="btn btn-neutral float-right" title="Endpoints de jobs" accesskey="n" rel="next">Siguiente <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Derechos de autor 2025, Daniel Felipe Ramirez Cabrera &amp; Santiago Criollo Bermudez.</p>
+  </div>
+
+  Compilado con <a href="https://www.sphinx-doc.org/">Sphinx</a> usando un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a>
+    proporcionado por <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
