@@ -1,0 +1,68 @@
+# General Python
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyc
+.venv/
+backend/.venv/
+.env
+
+# Model and Data Formats
+*.parquet
+*.pt
+*.pkl
+*.joblib
+*.meta.json
+=2.12.1
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Artifacts / Outputs
+/artifacts/
+!artifacts/**/.gitkeep
+!artifacts/**/.gitignore
+/_artifacts_test/
+/reports/
+/docs/build/
+/tmp/
+.tmp/
+*.tmp
+*.log
+logging.yaml
+verify_outputs/
+tmp_*.json
+
+# Data Directories (excluding examples)
+/data/
+!examples/**
+/datasets/
+/historico/
+!/historico/.gitkeep
+!/historico/.gitignore
+
+# Jobs Directory
+/jobs/
+
+# Local smoke test JSONs
+10_*.json
+11_*.json
+12_*.json
+13_*.json
+*_train_*_req.json
+*_train_*_start.json
+*_state_*.json
+*_sweep*.json
+*_sweep*_resp.json
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+.pytest_cache/
+.trash/
